@@ -9,6 +9,31 @@ import type {
 } from "./types.js";
 
 /**
+ * Returns a shallow copy of `result` that carries `version` under `key`, without
+ * modifying `result` itself.
+ *
+ * The copy keeps the prototype and all own property descriptors (including
+ * getters, which are not invoked), so validation sees the same object shape as
+ * `result`. The version entry is replaced in the descriptor map before the copy
+ * is created, so a non-configurable version property on a frozen `result` does
+ * not cause an error.
+ */
+function withVersion<TKey extends string>(
+	result: object,
+	key: TKey,
+	version: number,
+): Record<string, unknown> {
+	const descriptors = Object.getOwnPropertyDescriptors(result);
+	descriptors[key] = {
+		value: version,
+		enumerable: true,
+		writable: true,
+		configurable: true,
+	};
+	return Object.create(Object.getPrototypeOf(result), descriptors) as Record<string, unknown>;
+}
+
+/**
  * Options for the migrate function.
  */
 export interface MigrateOptions<
@@ -87,17 +112,19 @@ export function migrate<
 			throw new MigrationError(migration.version, error);
 		}
 
-		// Add version to result
-		if (result !== null && typeof result === "object") {
-			(result as Record<string, unknown>)[key] = migration.version;
-		}
+		// Validate a copy that carries the version, leaving the object
+		// returned by up() untouched
+		const validationInput =
+			result !== null && typeof result === "object"
+				? withVersion(result, key, migration.version)
+				: result;
 
 		// Validate against schema with version field
 		const schemaWithVersion = migration.schema.and(
 			z.object({ [key]: z.literal(migration.version) }),
 		);
 
-		const parseResult = schemaWithVersion.safeParse(result);
+		const parseResult = schemaWithVersion.safeParse(validationInput);
 		if (!parseResult.success) {
 			throw new ValidationError(migration.version, parseResult.error.issues);
 		}
@@ -195,17 +222,19 @@ export async function migrateAsync<
 			throw new MigrationError(migration.version, error);
 		}
 
-		// Add version to result
-		if (result !== null && typeof result === "object") {
-			(result as Record<string, unknown>)[key] = migration.version;
-		}
+		// Validate a copy that carries the version, leaving the object
+		// returned by up() untouched
+		const validationInput =
+			result !== null && typeof result === "object"
+				? withVersion(result, key, migration.version)
+				: result;
 
 		// Validate against schema with version field
 		const schemaWithVersion = migration.schema.and(
 			z.object({ [key]: z.literal(migration.version) }),
 		);
 
-		const parseResult = schemaWithVersion.safeParse(result);
+		const parseResult = schemaWithVersion.safeParse(validationInput);
 		if (!parseResult.success) {
 			throw new ValidationError(migration.version, parseResult.error.issues);
 		}
