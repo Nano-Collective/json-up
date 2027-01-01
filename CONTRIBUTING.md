@@ -14,22 +14,21 @@ json-up is part of the [Nano Collective](https://nanocollective.org). The Nano C
 - [Code Style](#code-style)
 - [Commit Messages](#commit-messages)
 - [Releasing a New Version](#releasing-a-new-version)
-- [Stack Divergence](#stack-divergence)
 - [Community](#community)
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) 20+
-- [npm](https://www.npmjs.com/) 10+
+- [Node.js](https://nodejs.org/) 22+
+- [pnpm](https://pnpm.io/) 11+
 - [Git](https://git-scm.com/)
 
 ## Getting Started
 
 1. Fork the repository on GitHub.
 2. Clone your fork locally.
-3. Install dependencies with `npm install`.
-4. Build the project with `npm run build`.
-5. Run the full test gate with `npm run test:all`.
+3. Install dependencies with `pnpm install`.
+4. Build the project with `pnpm run build`.
+5. Run the full test gate with `pnpm run test:all`.
 
 ## How to Contribute
 
@@ -47,7 +46,7 @@ Browse our [open issues](https://github.com/nano-collective/json-up/issues). If 
 
 1. Create a new branch for your work (`git checkout -b feat/my-thing`).
 2. Make your changes following the existing code style.
-3. Run `npm run test:all` to confirm the full gate is green.
+3. Run `pnpm run test:all` to confirm the full gate is green.
 4. Commit using the [commit message convention](#commit-messages) below.
 5. Push to your fork and open a pull request against `main`.
 
@@ -56,16 +55,16 @@ Browse our [open issues](https://github.com/nano-collective/json-up/issues). If 
 We use [AVA](https://github.com/avajs/ava) for testing with TypeScript support via `tsx`. All new features and bug fixes should include appropriate tests.
 
 - Test files use the `.spec.ts` extension and live alongside the source code (e.g. `src/migrate.spec.ts`).
-- Run the full suite with `npm run test:ava`.
-- Run with coverage via `npm run test:ava:coverage` (line coverage threshold: 80%).
-- The full local gate is `npm run test:all` — formatting check, type check, lint, tests, dead code (Knip), dependency audit.
+- Run the full suite with `pnpm run test:ava`.
+- Run with coverage via `pnpm run test:ava:coverage` (line coverage threshold: 80%).
+- The full local gate is `pnpm run test:all` — formatting check, type check, lint, tests, dead code (Knip), dependency audit.
 
 All tests must pass before a PR can merge. Bug fixes should include a regression test wherever possible.
 
 ## Code Style
 
 - TypeScript with `strict: true` and ESM.
-- Code is auto-formatted with [Biome](https://biomejs.dev/). Run `npm run format` to apply, or `npm run lint` to check.
+- Code is auto-formatted with [Biome](https://biomejs.dev/). Run `pnpm run format` to apply, or `pnpm run test:lint` to check.
 - Use descriptive variable and function names; avoid `any`.
 - Prefer editing existing files over creating new ones.
 
@@ -89,7 +88,7 @@ Commits follow a lightweight convention derived from Conventional Commits:
 
 The release flow is three steps and runs from `main`:
 
-1. **Verify the gate is green** — `npm run test:all` from a clean working tree.
+1. **Verify the gate is green** — `pnpm run test:all` from a clean working tree.
 2. **Update `CHANGELOG.md`** — add an entry at the top following the existing [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format. Focus on user-facing impact.
 3. **Bump `version` in `package.json`** following [semver](https://semver.org/):
    - **Patch** (`0.2.0` → `0.2.1`) — bug fixes only.
@@ -97,12 +96,6 @@ The release flow is three steps and runs from `main`:
    - **Major** (`0.2.0` → `1.0.0`) — breaking changes.
 
 Commit the changelog and version bump together: `git commit -m "release: vX.Y.Z"`. Pushing to `main` triggers `release.yml`, which detects the version change, runs the gate, publishes to npm, and creates a GitHub Release.
-
-## Stack Divergence
-
-The Nano Collective's [stack suggestions](https://docs.nanocollective.org/collective/projects/stack-suggestions) recommend `pnpm` as the default package manager for TypeScript projects. **json-up uses `npm`** because it is a small, dependency-light library and the marginal benefit of pnpm's content-addressable store is negligible at this scale. If this repo grows or starts adopting workspaces, we'll revisit.
-
-Everything else (Biome, AVA, Knip, ESM, strict TypeScript) follows the collective's defaults.
 
 ## Community
 
