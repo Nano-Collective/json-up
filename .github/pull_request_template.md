@@ -13,7 +13,7 @@ Brief description of what this PR does and why.
 ## Testing
 
 - [ ] New features and bug fixes include passing tests in `.spec.ts` files
-- [ ] All existing tests pass (`npm run test:all` completes successfully)
+- [ ] All existing tests pass (`pnpm run test:all` completes successfully)
 - [ ] Tests cover both success and error scenarios
 
 ## Checklist
@@ -21,4 +21,5 @@ Brief description of what this PR does and why.
 - [ ] Code follows project style guidelines (Biome formatted)
 - [ ] Self-review completed
 - [ ] Documentation updated (`README.md` and/or `docs/`) if behaviour changed
-- [ ] No breaking changes (or clearly documented above and reflected in `CHANGELOG.md` by a maintainer at release time)
+- [ ] Changeset added with `pnpm changeset` if the change is user-facing
+- [ ] No breaking changes (or clearly documented above and in a major changeset)
