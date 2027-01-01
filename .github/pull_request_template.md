@@ -21,4 +21,5 @@ Brief description of what this PR does and why.
 - [ ] Code follows project style guidelines (Biome formatted)
 - [ ] Self-review completed
 - [ ] Documentation updated (`README.md` and/or `docs/`) if behaviour changed
-- [ ] No breaking changes (or clearly documented above and reflected in `CHANGELOG.md` by a maintainer at release time)
+- [ ] Changeset added with `pnpm changeset` if the change is user-facing
+- [ ] No breaking changes (or clearly documented above and in a major changeset)
